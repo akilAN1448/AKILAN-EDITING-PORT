@@ -330,7 +330,7 @@ VIDEOS.find(v=>v.t==="Colour grade").src="data:application/vnd.apple.mpegurl;bas
 $("grid").innerHTML=VIDEOS.map(v=>`<div class="vid ${v.t==="Short-form reel"?"short-form":v.t==="Wedding highlight"?"wedding-highlight":v.t==="Brand promotion"?"brand-promotion":v.t==="Motion graphics"?"motion-graphics":v.t==="Colour grade"?"colour-grade":v.t==="YouTube edit"?"youtube-edit":""}">${v.src?`<video src="${v.src}" controls preload="none" playsinline></video>`:`<div><div class="pl">▶</div>Your video goes here</div>`}<em>${v.t}</em></div>`).join("");
 const portfolioVideos=[...$("grid").querySelectorAll("video")];
 function resumeMusicWhenVideosStop(){if(portfolioVideos.some(video=>!video.paused&&!video.ended))return;if(musicResumeAfterVideo&&!musicUserPaused){musicResumeAfterVideo=false;fadeMusicIn()}}
-portfolioVideos.forEach(video=>{video.addEventListener("play",()=>{if(!musicUserPaused)musicResumeAfterVideo=true;cancelAnimationFrame(musicFadeFrame);music.volume=0;music.pause()});video.addEventListener("pause",resumeMusicWhenVideosStop);video.addEventListener("ended",resumeMusicWhenVideosStop)});
+portfolioVideos.forEach(video=>{video.addEventListener("play",()=>{portfolioVideos.forEach(other=>{if(other!==video)other.pause()});if(!musicUserPaused)musicResumeAfterVideo=true;cancelAnimationFrame(musicFadeFrame);music.volume=0;music.pause()});video.addEventListener("pause",resumeMusicWhenVideosStop);video.addEventListener("ended",resumeMusicWhenVideosStop)});
 /* Intro page: one tap opens the portfolio and starts the music */
 const intro=$("intro"),behind=[...document.body.children].filter(el=>el!==intro&&el.tagName!=="SCRIPT");
 behind.forEach(el=>el.inert=true);document.documentElement.style.overflow="hidden";syncMusicButton();
